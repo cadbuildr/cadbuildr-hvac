@@ -1,0 +1,38 @@
+[project]
+name = "cadbuildr-hvac"
+version = "0.1.0"
+description = "HVAC ductwork as real hollow sheet metal: SMACNA-gauged round (spiral / snap-lock, EN 1506) and rectangular duct, gored / smooth elbows, tees, laterals, reducers, take-offs, vaned elbows, transitions, terminals, damper / VAV envelopes, polyline duct runs and equal-friction sizing"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.4.0",
+]
+
+# Library discovery (cadbuildr.foundation.library): id = import root.
+[project.entry-points."cadbuildr.libraries"]
+hvac = "cadbuildr.hvac"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
